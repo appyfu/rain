@@ -88,18 +88,22 @@
         $("reopen").hidden = false;
         return;
       }
-      // copy the styles in; nothing has to load inside the new window
+      // copy the styles in; reading the <style> text works from file:// too
       const style = pip.document.createElement("style");
-      style.textContent = [...document.styleSheets]
-        .flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText))
-        .join("\n");
+      style.textContent = $("rain-css").textContent;
       pip.document.head.append(style);
       pip.document.title = "rain";
       pip.document.body.className = "popup";
       pip.addEventListener("pagehide", () => {
         if (pip) closeTerminal();
       });
-      destroy = RainTerminal.mount(pip.document, pip.document.body, hooks);
+      try {
+        destroy = RainTerminal.mount(pip.document, pip.document.body, hooks);
+      } catch (error) {
+        // show what broke instead of a blank window
+        pip.document.body.textContent = `rain failed to start: ${error.message}`;
+        pip.document.body.style.color = "#ff8080";
+      }
     } else {
       // Firefox and Safari: a floating window inside the page instead
       $("float").hidden = false;

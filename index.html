@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rain</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="window">
+    <div class="titlebar">rain setup</div>
+    <div class="window-body">
+      <section id="boot">
+        <p id="boot-label">loading rain...</p>
+        <div class="track"><div id="boot-bar" class="bar"></div></div>
+        <button disabled>download</button>
+      </section>
+      <section id="get" hidden>
+        <p id="dl-label">rain is ready.</p>
+        <div id="dl-track" class="track" hidden><div id="dl-bar" class="bar"></div></div>
+        <button id="download">download rain</button>
+        <button id="launch" hidden>open rain</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="viewer" hidden>
+    <div class="titlebar">
+      <span>rain browser</span>
+      <span>
+        <button id="reopen" hidden>terminal</button>
+        <button id="view-close">close</button>
+      </span>
+    </div>
+    <div id="viewer-body"></div>
+  </div>
+
+  <div id="float" class="window" hidden>
+    <div id="float-bar" class="titlebar"><span>rain</span><button id="float-close" aria-label="close">X</button></div>
+    <div id="float-body"></div>
+  </div>
+
+  <script src="/baremux/index.js"></script>
+  <script src="/scram/scramjet.all.js"></script>
+  <script src="proxy.js"></script>
+  <script src="art.js"></script>
+  <script src="terminal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
